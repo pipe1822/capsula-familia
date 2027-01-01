@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cápsula familiar de Año Nuevo</title>
+<meta name="description" content="Cápsula familiar de Año Nuevo: cada familiar sube un video que queda sellado hasta el 31 de diciembre a medianoche.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbf4e4; --card: #fffdf7; --ink: #1f3a66; --ink-soft: #5b6a86;
+    --wax: #c2362b; --wax-dark: #8f1f17; --line: #e7d7ae;
+    --airmail: repeating-linear-gradient(45deg, var(--wax) 0 12px, #fff 12px 18px, var(--ink) 18px 30px, #fff 30px 36px);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font-family: "DM Sans", system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 10% 8%, rgba(201,162,39,.10), transparent 30%),
+      radial-gradient(circle at 92% 15%, rgba(194,54,43,.07), transparent 28%),
+      var(--paper);
+    padding: 24px 16px 70px;
+  }
+  .serif { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; }
+  .script { font-family: "Caveat", "Segoe Script", cursive; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+
+  header.top { display:flex; align-items:center; justify-content:space-between; gap: 12px; flex-wrap:wrap; margin-bottom: 8px; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"DM Serif Display", serif; font-size: 1.7rem; }
+  .brand .yr { color: var(--wax); }
+  .brand svg { width: 42px; height: 30px; }
+  .pill { display:flex; align-items:center; gap: 10px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: .9rem; color: var(--ink-soft); }
+  #cambiar { min-height: 0; padding: 4px 12px; font-size: .8rem; box-shadow: none; background: transparent; color: var(--wax); border: 1px solid var(--line); }
+  #cambiar:hover:not(:disabled) { transform: none; box-shadow: none; background: #fff4e4; }
+
+  .hero { text-align:center; padding: 10px 0 10px; }
+  .hero .script { font-size: 1.8rem; color: var(--wax); margin: 0; }
+  .hero h1 { font-family:"DM Serif Display", serif; font-weight:400; font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.05; margin: 6px 0 4px; }
+  .hero h1 em { font-style: italic; color: var(--wax); }
+  .hero p.lead { margin: 10px auto 0; max-width: 560px; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.55; }
+
+  .envelope {
+    position: relative; width: min(560px, 92%); aspect-ratio: 16 / 9; margin: 26px auto 34px;
+    background: var(--card); border-radius: 6px; box-shadow: 0 18px 40px rgba(31,58,102,.18);
+    border: 10px solid transparent; border-image: var(--airmail) 10; transform: rotate(-1.2deg);
+  }
+  .envelope .flap { position:absolute; inset: 0; clip-path: polygon(0 0, 50% 52%, 100% 0); background: linear-gradient(180deg, #fffdf7, #f4e7c6); border-bottom: 1px solid var(--line); }
+  .envelope .text { position:absolute; left:0; right:0; top: 58%; transform: translateY(-50%); text-align:center; }
+  .envelope .text .script { font-size: clamp(2.2rem, 6vw, 3.6rem); color: var(--ink); line-height: 1; }
+  .envelope .stamp { position:absolute; right: 9%; top: 9%; width: 78px; height: 92px; background: #fff; padding: 6px; border: 2px dashed #d9c9a0; transform: rotate(4deg); display:flex; flex-direction:column; align-items:center; justify-content:center; font-family: "DM Serif Display", serif; color: var(--ink); font-size: .95rem; }
+  .envelope .stamp b { display:block; color: var(--wax); font-weight:400; font-size: 1.2rem; }
+  .envelope .postmark { position:absolute; left: 7%; top: 10%; width: 96px; height: 96px; border-radius: 50%; border: 2px solid rgba(31,58,102,.35); color: rgba(31,58,102,.5); font-size: .6rem; letter-spacing: .1em; display:grid; place-items:center; text-align:center; transform: rotate(-12deg); }
+  .wax { position:absolute; left: 50%; bottom: -26px; transform: translateX(-50%); width: 70px; height: 70px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #e45b4e, var(--wax) 55%, var(--wax-dark)); box-shadow: 0 6px 12px rgba(120,20,10,.35), inset 0 -3px 6px rgba(0,0,0,.25); display:grid; place-items:center; color: #fff4e6; font-size: 1.5rem; }
+
+  .count { display:grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 0 0 40px; }
+  .unit { background: var(--card); border: 1px dashed #cdb27a; border-radius: 14px; padding: 18px 8px 14px; text-align:center; box-shadow: 0 6px 16px rgba(31,58,102,.07); }
+  .unit b { display:block; font-family:"DM Serif Display", serif; font-weight:400; font-size: clamp(2.2rem, 6vw, 3.4rem); color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
+  .unit span { display:block; margin-top: 8px; color: var(--ink-soft); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; }
+
+  .panel { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px 28px 26px; margin-bottom: 28px; box-shadow: 0 10px 26px rgba(31,58,102,.08); }
+  .panel::before { content:""; position:absolute; left:0; right:0; top:0; height: 8px; background: var(--airmail); }
+  .panel h2 { font-family:"DM Serif Display", serif; font-weight:400; font-size: 1.8rem; margin: 4px 0 6px; }
+  .panel .hint { margin: 0 0 18px; color: var(--ink-soft); font-size: .98rem; line-height: 1.5; }
+  .field-label { display:block; font-size:.8rem; color: var(--ink-soft); letter-spacing:.08em; text-transform: uppercase; margin-bottom: 6px; }
+  .row { display:flex; flex-wrap:wrap; gap: 12px; align-items:stretch; }
+  .row .grow { flex: 1 1 260px; }
+  input[type=text] { width: 100%; background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom: 2px solid var(--ink); border-radius: 10px 10px 4px 4px; padding: 13px 14px; font: 500 1.05rem "DM Sans", sans-serif; }
+  input[type=text]:focus { outline: none; box-shadow: 0 0 0 3px rgba(31,58,102,.15); }
+  .drop { display:flex; align-items:center; gap: 12px; min-height: 58px; padding: 12px 16px; cursor: pointer; border: 2px dashed #cdb27a; border-radius: 14px; background: #fffaf0; color: var(--ink-soft); transition: border-color .15s ease, background .15s ease; }
+  .drop:hover { border-color: var(--wax); background: #fff4e4; }
+  .drop .ico { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 50%; background: var(--wax); color:#fff7ec; display:grid; place-items:center; font-size: 1rem; }
+  .drop .txt { font-size: .98rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .drop.disabled { opacity: .55; cursor: default; }
+  button { background: var(--wax); color: #fff7ec; border: 0; border-radius: 999px; padding: 0 26px; min-height: 52px; font: 700 1rem "DM Sans", sans-serif; cursor: pointer; letter-spacing: .02em; white-space: nowrap; box-shadow: 0 8px 18px rgba(143,31,23,.28), inset 0 -2px 0 rgba(0,0,0,.15); transition: transform .15s ease, box-shadow .15s ease; }
+  button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(143,31,23,.32), inset 0 -2px 0 rgba(0,0,0,.15); }
+  button:disabled { opacity: .5; cursor: default; box-shadow: none; }
+  .note { margin: 14px 0 0; color: var(--ink-soft); font-size: .95rem; min-height: 1.3em; }
+  .note.ok { color: #2d6a3e; font-weight: 500; }
+
+  h3.section { font-family:"DM Serif Display", serif; font-weight:400; font-size: 2rem; margin: 6px 0 18px; }
+  h3.section .script { color: var(--wax); font-size: 1.7rem; margin-left: 8px; }
+  .sobres { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; }
+  .sobre { position: relative; background: var(--card); border-radius: 8px; padding: 36px 16px 20px; text-align:center; border: 2px solid transparent; border-image: repeating-linear-gradient(45deg, var(--wax) 0 10px, #fff 10px 15px, var(--ink) 15px 25px, #fff 25px 30px) 8; box-shadow: 0 10px 22px rgba(31,58,102,.12); transform: rotate(var(--tilt, 0deg)); }
+  .sobre:nth-child(3n+1) { --tilt: -1.2deg; }
+  .sobre:nth-child(3n+2) { --tilt: .8deg; }
+  .sobre:nth-child(3n)   { --tilt: -.4deg; }
+  .sobre .flapline { position:absolute; left:0; right:0; top:0; height: 46%; background: linear-gradient(180deg, #fffaf0, #f6ead0); clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 6px 6px 0 0; }
+  .sobre .seal { position: relative; width: 50px; height: 50px; margin: 0 auto 8px; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #e45b4e, var(--wax) 55%, var(--wax-dark)); display:grid; place-items:center; color:#fff7ec; font-weight:700; font-size: 1.1rem; box-shadow: 0 4px 9px rgba(120,20,10,.3); }
+  .sobre .who { position: relative; font-family:"DM Serif Display", serif; font-size: 1.35rem; color: var(--ink); }
+  .sobre .st { position: relative; color: var(--ink-soft); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+  .empty { text-align:center; color: var(--ink-soft); padding: 30px 16px; font-size: 1.05rem; background: var(--card); border: 1px dashed #cdb27a; border-radius: 16px; }
+  .empty .script { font-size: 1.8rem; color: var(--wax); display:block; }
+
+  .capsula-title { display:flex; align-items:center; gap: 14px; margin: 36px 0 12px; }
+  .capsula-title h3 { margin:0; font-family:"DM Serif Display", serif; font-weight:400; font-size: 1.9rem; white-space: nowrap; }
+  .capsula-title .yr { color: var(--wax); }
+  .capsula-title .line { flex:1; height: 1px; background: repeating-linear-gradient(90deg, var(--line) 0 8px, transparent 8px 14px); }
+  .archivo { display:grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; }
+  .polaroid { background:#fff; padding: 12px 12px 16px; box-shadow: 0 12px 26px rgba(31,58,102,.18); border-radius: 4px; transform: rotate(var(--tilt, 0deg)); }
+  .polaroid:nth-child(odd) { --tilt: -1deg; }
+  .polaroid:nth-child(even) { --tilt: 1deg; }
+  .polaroid video { width: 100%; display:block; background:#1f1a14; border-radius: 2px; }
+  .polaroid .cap { text-align:center; font-family:"Caveat", cursive; font-weight:700; font-size: 1.7rem; margin-top: 8px; color: var(--ink); }
+
+  .footer { text-align:center; margin-top: 44px; color: var(--ink-soft); font-size: .92rem; }
+  .footer .script { font-size: 1.6rem; color: var(--wax); display:block; margin-bottom: 4px; }
+
+  @media (max-width: 640px) {
+    .count { grid-template-columns: repeat(2, 1fr); }
+    .envelope { aspect-ratio: 4 / 3; }
+    .panel { padding: 26px 18px 22px; }
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand serif">
+      <svg viewBox="0 0 42 30" aria-hidden="true"><rect x="1" y="1" width="40" height="28" rx="3" fill="#fffdf7" stroke="#1f3a66" stroke-width="2"/><path d="M2 3 L21 18 L40 3" fill="none" stroke="#c2362b" stroke-width="2"/></svg>
+      <span>Cápsula <span class="yr" id="brandYear">2027</span></span>
+    </div>
+    <div class="pill" id="who"><span id="whoText">Aún no entras</span> <button type="button" id="cambiar" hidden>Cambiar de nombre</button></div>
+  </header>
+
+  <section class="hero">
+    <p class="script">cada año, una carta para el futuro</p>
+    <h1>Sellada para <em id="heroYear">2027</em></h1>
+    <p class="lead">Cada familiar sella un video para el 31 de diciembre. Nadie lo verá hasta la medianoche, y después se puede volver a ver cuando quieras.</p>
+
+    <div class="envelope" aria-hidden="true">
+      <div class="flap"></div>
+      <div class="postmark">CÁPSULA<br>FAMILIAR<br>· · ·</div>
+      <div class="stamp"><span id="stampYear">2027</span><b>✉</b></div>
+      <div class="text"><span class="script">Para ustedes</span></div>
+      <div class="wax">❤</div>
+    </div>
+  </section>
+
+  <div class="count">
+    <div class="unit"><b id="d">--</b><span>días</span></div>
+    <div class="unit"><b id="h">--</b><span>horas</span></div>
+    <div class="unit"><b id="m">--</b><span>minutos</span></div>
+    <div class="unit"><b id="s">--</b><span>segundos</span></div>
+  </div>
+
+  <section class="panel" id="joinBox">
+    <h2>Crea tu buzón</h2>
+    <p class="hint">Escribe tu nombre para tener tu propio sobre dentro de la cápsula.</p>
+    <div class="row">
+      <div class="grow">
+        <label class="field-label" for="nombre">Tu nombre</label>
+        <input type="text" id="nombre" maxlength="40" placeholder="Ej: Luisa Becerra">
+      </div>
+      <button type="button" id="entrar">Entrar a mi buzón</button>
+    </div>
+    <p class="note" id="joinNote"></p>
+  </section>
+
+  <section class="panel" id="uploadBox" hidden>
+    <h2 id="uploadTitle">Sella tu video</h2>
+    <p class="hint">Queda sellado: nadie lo verá hasta el 31 de diciembre a medianoche (hora de Bogotá). Máximo 32 MB.</p>
+    <form id="uploadForm">
+      <span class="field-label">Tu video</span>
+      <div class="row">
+        <label class="drop grow" id="dropLabel" for="archivo">
+          <span class="ico">🎬</span>
+          <span class="txt" id="fileName">Toca aquí para elegir tu video</span>
+        </label>
+        <input type="file" id="archivo" accept="video/*" hidden>
+        <button type="submit" id="subir">Sellar mi video</button>
+      </div>
+    </form>
+    <p class="note" id="uploadNote"></p>
+  </section>
+
+  <section>
+    <h3 class="section" id="sobresTitle">Sobres sellados <span class="script">ya listos</span></h3>
+    <div class="sobres" id="sobres"></div>
+    <div class="empty" id="sobresEmpty" hidden>
+      <span class="script">Todavía nadie ha sellado su video</span>
+      ¡Sé el primero en escribir tu carta!
+    </div>
+  </section>
+
+  <section id="archivoBox" hidden>
+    <div id="archivo-list"></div>
+  </section>
+
+  <footer class="footer">
+    <span class="script">hasta el 31 de diciembre</span>
+    Los videos se abren cada 31 de diciembre a las 00:00 (hora de Bogotá) y se pueden volver a ver después.
+  </footer>
+</div>
+
+<!-- ============ CONFIGURACIÓN: pega aquí tus datos de Supabase ============ -->
+<script>
+  const SUPABASE_URL = 'https://hbohonfzvorpdtjmllaz.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_850e3aaJ7S5bBQtUleehUw_xY9ZOPgS';
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  const YEARS = [2027, 2028, 2029, 2030];
+  const BUCKET = 'capsulas';
+  const MAX_BYTES = 32 * 1024 * 1024;
+  const unlockOf = y => new Date(`${y}-12-31T00:00:00-05:00`).getTime();
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+  const slugify = s => s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  const configured = SUPABASE_URL.startsWith('https://') && !SUPABASE_ANON_KEY.startsWith('PEGA');
+  const sb = (configured && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+  let activeYear = YEARS[0];
+  let me = '';
+  try { me = localStorage.getItem('capsula-nombre') || ''; } catch {}
+  const cache = {};
+  const urlCache = {};
+  let lastArchiveSig = '';
+
+  function tick() {
+    const now = Date.now();
+    activeYear = YEARS.find(y => now < unlockOf(y)) ?? YEARS[YEARS.length - 1];
+    let diff = Math.max(0, unlockOf(activeYear) - now);
+    const d = Math.floor(diff / 86400000); diff %= 86400000;
+    const h = Math.floor(diff / 3600000); diff %= 3600000;
+    const m = Math.floor(diff / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    $('d').textContent = d; $('h').textContent = pad(h); $('m').textContent = pad(m); $('s').textContent = pad(s);
+    $('brandYear').textContent = activeYear;
+    $('heroYear').textContent = activeYear;
+    $('stampYear').textContent = activeYear;
+    $('sobresTitle').firstChild.textContent = `Sobres sellados de ${activeYear} `;
+  }
+
+  function msg(el, text, ok) { el.textContent = text; el.classList.toggle('ok', !!ok); }
+
+  async function loadYear(y) {
+    if (!sb) return [];
+    const { data, error } = await sb.from('videos').select('nombre,slug,path,created_at').eq('capsula', y).order('created_at', { ascending: true });
+    if (error) { console.error(error); return []; }
+    return data || [];
+  }
+
+  async function signedUrl(path) {
+    const hit = urlCache[path];
+    if (hit && Date.now() - hit.t < 50 * 60 * 1000) return hit.url;
+    const { data, error } = await sb.storage.from(BUCKET).createSignedUrl(path, 3600);
+    if (error || !data) return null;
+    urlCache[path] = { url: data.signedUrl, t: Date.now() };
+    return data.signedUrl;
+  }
+
+  function renderSobres(list) {
+    const box = $('sobres');
+    box.innerHTML = '';
+    $('sobresEmpty').hidden = list.length > 0;
+    for (const p of list) {
+      const card = document.createElement('div'); card.className = 'sobre';
+      const flap = document.createElement('div'); flap.className = 'flapline';
+      const seal = document.createElement('div'); seal.className = 'seal'; seal.textContent = '✓';
+      const who = document.createElement('div'); who.className = 'who'; who.textContent = p.nombre;
+      const st = document.createElement('div'); st.className = 'st'; st.textContent = 'sellado';
+      card.append(flap, seal, who, st);
+      box.append(card);
+    }
+  }
+
+  async function renderArchivo(now) {
+    const unlockedYears = YEARS.filter(y => now >= unlockOf(y));
+    const sig = JSON.stringify(unlockedYears.map(y => [y, (cache[y] || []).map(p => p.path)]));
+    $('archivoBox').hidden = unlockedYears.length === 0;
+    if (sig === lastArchiveSig) return; // no recargar videos que ya se están viendo
+    lastArchiveSig = sig;
+
+    const list = $('archivo-list');
+    list.innerHTML = '';
+    for (const y of unlockedYears) {
+      const title = document.createElement('div'); title.className = 'capsula-title';
+      const h = document.createElement('h3'); h.innerHTML = `Cápsula <span class="yr">${y}</span>`;
+      const line = document.createElement('div'); line.className = 'line';
+      title.append(h, line);
+      const grid = document.createElement('div'); grid.className = 'archivo';
+      list.append(title, grid);
+      for (const p of (cache[y] || [])) {
+        const url = await signedUrl(p.path);
+        if (!url) continue;
+        const card = document.createElement('div'); card.className = 'polaroid';
+        const v = document.createElement('video'); v.controls = true; v.preload = 'metadata'; v.src = url;
+        const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = p.nombre;
+        card.append(v, cap); grid.append(card);
+      }
+    }
+  }
+
+  async function refresh() {
+    tick();
+    if (!sb) {
+      msg($('joinNote'), 'Falta configurar Supabase: revisa el archivo LEIA-ME.txt.');
+      return;
+    }
+    for (const y of YEARS) cache[y] = await loadYear(y);
+    const now = Date.now();
+    const unlocked = now >= unlockOf(activeYear);
+    renderSobres(cache[activeYear] || []);
+    await renderArchivo(now);
+
+    const mine = (cache[activeYear] || []).find(p => p.slug === slugify(me));
+    $('whoText').textContent = me ? `Buzón de ${me}` : 'Aún no entras';
+    $('cambiar').hidden = !me;
+    $('uploadBox').hidden = !me || unlocked;
+    if (me) {
+      $('joinBox').hidden = true;
+      $('uploadTitle').textContent = mine ? `Tu video de ${activeYear} ya está sellado` : `Sella tu video de ${activeYear}, ${me}`;
+      $('subir').disabled = !!mine;
+      $('archivo').disabled = !!mine;
+      $('dropLabel').classList.toggle('disabled', !!mine);
+      if (mine) msg($('uploadNote'), '¡Gracias! Tu carta ya está en la cápsula. ✓', true);
+      else msg($('uploadNote'), '');
+    }
+  }
+
+  $('entrar').addEventListener('click', () => {
+    const n = $('nombre').value.trim();
+    if (!n) { msg($('joinNote'), 'Escribe tu nombre para entrar.'); return; }
+    me = n;
+    try { localStorage.setItem('capsula-nombre', n); } catch {}
+    $('joinBox').hidden = true;
+    refresh();
+  });
+
+  $('cambiar').addEventListener('click', () => {
+    me = '';
+    try { localStorage.removeItem('capsula-nombre'); } catch {}
+    $('nombre').value = '';
+    $('joinBox').hidden = false;
+    $('uploadBox').hidden = true;
+    $('whoText').textContent = 'Aún no entras';
+    $('cambiar').hidden = true;
+    msg($('joinNote'), 'Escribe tu nombre para entrar con otro buzón.');
+    $('nombre').focus();
+  });
+
+  $('archivo').addEventListener('change', () => {
+    const f = $('archivo').files[0];
+    $('fileName').textContent = f ? f.name : 'Toca aquí para elegir tu video';
+  });
+
+  $('uploadForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const file = $('archivo').files[0];
+    if (!file || !me) { msg($('uploadNote'), 'Primero elige un video.'); return; }
+    if (!sb) { msg($('uploadNote'), 'Falta configurar Supabase.'); return; }
+    if (!file.type.startsWith('video/')) { msg($('uploadNote'), 'Ese archivo no es un video.'); return; }
+    if (file.size > MAX_BYTES) { msg($('uploadNote'), 'El video pesa más de 32 MB. Grábalo más corto o en 720p.'); return; }
+
+    const slug = slugify(me);
+    if ((cache[activeYear] || []).some(p => p.slug === slug)) { msg($('uploadNote'), 'Ya sellaste tu video para este año.'); return; }
+
+    const ext = ((file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '')) || 'mp4';
+    const path = `${activeYear}/${slug}-${Date.now()}.${ext}`;
+    $('subir').disabled = true;
+    msg($('uploadNote'), 'Sellando tu video, espera un momento…');
+    try {
+      const { error: upErr } = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type, upsert: false });
+      if (upErr) throw upErr;
+      const { error: dbErr } = await sb.from('videos').insert({ capsula: activeYear, nombre: me, slug, path });
+      if (dbErr) throw dbErr;
+      msg($('uploadNote'), `¡Listo! Tu video quedó sellado hasta el 31 de diciembre de ${activeYear}.`, true);
+      await refresh();
+    } catch (err) {
+      msg($('uploadNote'), 'No se pudo subir el video: ' + (err?.message || 'error desconocido'));
+      $('subir').disabled = false;
+    }
+  });
+
+  if (me) { $('nombre').value = me; $('joinBox').hidden = true; $('whoText').textContent = `Buzón de ${me}`; $('cambiar').hidden = false; }
+  tick();
+  setInterval(tick, 1000);
+  refresh();
+  setInterval(refresh, 30000);
+})();
+</script>
+</body>
+</html>
